@@ -43,6 +43,13 @@ jobs:
           done
           grep -n "minSdk" android/app/build.gradle* || true
 
+      - name: Accept Android licenses
+        run: |
+          SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          SM="$SDK/cmdline-tools/latest/bin/sdkmanager"
+          [ -x "$SM" ] || SM=$(ls "$SDK"/cmdline-tools/*/bin/sdkmanager | head -n1)
+          yes | "$SM" --licenses > /dev/null || true
+
       - name: Build release APK
         run: |
           cd "$APP_DIR"
