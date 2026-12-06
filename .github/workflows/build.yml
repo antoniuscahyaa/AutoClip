@@ -84,6 +84,7 @@ jobs:
         run: |
           cd "$APP_DIR"
           flutter pub get
+          python3 native/gen_registrant.py android/app/src/main/kotlin/com/example/auto_clip/SafeRegistrant.kt
           flutter build apk --release --no-shrink
 
       - name: Sign APK with your keystore
