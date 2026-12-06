@@ -87,6 +87,12 @@ jobs:
           python3 native/gen_registrant.py android/app/src/main/kotlin/com/example/auto_clip/SafeRegistrant.kt
           flutter build apk --release --no-shrink
 
+      - name: Diagnosa plugin di dalam APK
+        continue-on-error: true
+        run: |
+          cd "$APP_DIR"
+          python3 native/check_apk.py build/app/outputs/flutter-apk/app-release.apk android/app/src/main/kotlin/com/example/auto_clip/SafeRegistrant.kt | tee build/app/outputs/flutter-apk/plugin-check.txt
+
       - name: Sign APK with your keystore
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
@@ -114,4 +120,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: auto-clip-apk
-          path: ${{ env.APP_DIR }}/build/app/outputs/flutter-apk/app-release-signed.apk
+          path: |
+            ${{ env.APP_DIR }}/build/app/outputs/flutter-apk/app-release-signed.apk
+            ${{ env.APP_DIR }}/build/app/outputs/flutter-apk/plugin-check.txt
