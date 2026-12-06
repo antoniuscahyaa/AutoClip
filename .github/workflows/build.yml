@@ -37,6 +37,10 @@ jobs:
           rm -rf lib test
           cp -r /tmp/bak/lib lib
           cp /tmp/bak/pubspec.yaml pubspec.yaml
+          # Ganti MainActivity dengan versi berisi pemilih video bawaan
+          find android/app/src/main -name 'MainActivity.*' -delete
+          mkdir -p android/app/src/main/kotlin/com/example/auto_clip
+          cp native/MainActivity.kt android/app/src/main/kotlin/com/example/auto_clip/MainActivity.kt
           for f in android/app/build.gradle android/app/build.gradle.kts; do
             [ -f "$f" ] || continue
             sed -i -E 's/minSdk(Version)? *=? *flutter\.minSdkVersion/minSdk = 24/' "$f"
