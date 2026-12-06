@@ -84,7 +84,7 @@ jobs:
         run: |
           cd "$APP_DIR"
           flutter pub get
-          flutter build apk --release
+          flutter build apk --release --no-shrink
 
       - name: Sign APK with your keystore
         env:
